@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # platform-setup.sh
-# Purpose: Instructor-only, run once per workshop cluster before Session 2
-#          or Session 3 (cluster-admin). Installs OpenShift Pipelines, ACS and Web Terminal,
+# Purpose: Instructor-only, run once per shared workshop cluster before
+#          Sessions 1 to 3 (cluster-admin). Installs OpenShift Pipelines, ACS and Web Terminal,
 #          publishes the shared Tasks and Pipelines in platform-pipelines,
 #          builds the legacy image once (one Docker Hub pull for everybody),
 #          and prepares one namespace per participant: admin rights for the
-#          user, the acs-api Secret, the legacy image and the Session 1
-#          LimitRange and ResourceQuota guardrails.
+#          user, the acs-api Secret, the legacy image, the Session 1
+#          LimitRange and ResourceQuota guardrails, and the Session 3 Level 3
+#          exception (vendor-root-userns SCC granted to the vendor-root
+#          ServiceAccount name).
 #
 # Usage:   ./20-session-prep/platform-setup.sh <context> <user> [<user>...]
 #          Example: ./20-session-prep/platform-setup.sh lab user1 user2 user3
@@ -140,6 +142,9 @@ occ policy add-role-to-group system:image-puller system:authenticated system:ser
   -n workshop-images >/dev/null
 
 echo "==> 6/6 Participant namespaces"
+# Session 3, Step 2, Level 3: the SCC is cluster-scoped, so tenants cannot
+# create or grant it. It is only usable where it is granted below.
+occ apply -f 32-vendor-image-intake/userns/scc.yaml >/dev/null
 for user in "${USERS[@]}"; do
   ns="${NS_PREFIX}${user}"
   occ get namespace "$ns" >/dev/null 2>&1 || occ create namespace "$ns" >/dev/null
@@ -154,6 +159,8 @@ for user in "${USERS[@]}"; do
   occ apply -n "$ns" -f 11-legacy-app/build.yaml >/dev/null
   occ tag workshop-images/notes-legacy:latest "$ns/notes-legacy:latest" \
     --reference-policy=local >/dev/null
+  # Grant to the ServiceAccount name; the participant creates the account itself
+  occ adm policy add-scc-to-user vendor-root-userns -z vendor-root -n "$ns" >/dev/null
   echo "    $user -> $ns ready"
 done
 

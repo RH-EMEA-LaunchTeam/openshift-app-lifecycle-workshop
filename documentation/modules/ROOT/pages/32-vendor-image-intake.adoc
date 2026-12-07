@@ -288,28 +288,44 @@ WARNING: Clearing `API_TOKEN` in the new layer removes it from the container's e
 [#level-3]
 === 5. Level 3: root inside a user namespace
 
-icon:clock[] ~2 minutes. Needs cluster-admin for the first command block.
+icon:clock[] ~2 minutes. The platform part needs cluster-admin; on a shared cluster the instructor has already done it for you.
 
 *What:* Run the *unchanged* vendor image as UID 0, but inside a pod-level Linux user namespace (`hostUsers: false`). UID 0 in the container is mapped to an unprivileged, unique UID range on the node.
 
 *Why:* Some images really do need UID 0: they check for it, or change file ownership at startup. User namespaces give these images root *inside* the container without giving them root *on the node*, which is the risk that makes `anyuid` dangerous on a shared platform.
 
-The platform team creates the SCC once and grants it to one dedicated ServiceAccount (cluster-admin):
+The platform team creates the SCC once and grants it to one dedicated ServiceAccount name, `vendor-root`, in the tenant's namespace (cluster-admin). Read the SCC; run the two `oc` commands only on your own cluster:
 
 [.console-input]
 [source,bash,subs="+macros,+attributes"]
 ----
 cat 32-vendor-image-intake/userns/scc.yaml
+# Platform team only: already done on a shared cluster
 oc apply -f 32-vendor-image-intake/userns/scc.yaml --context {lab-context}
-oc apply -f 32-vendor-image-intake/userns/serviceaccount.yaml -n "$NS" --context {lab-context}
 oc adm policy add-scc-to-user vendor-root-userns -z vendor-root -n "$NS" --context {lab-context}
 ----
 
-The tenant deploys the image with that ServiceAccount:
+On a shared cluster, check that the grant exists in your namespace:
 
 [.console-input]
 [source,bash,subs="+macros,+attributes"]
 ----
+oc get rolebinding system:openshift:scc:vendor-root-userns -n "$NS" --context {lab-context} \
+  -o jsonpath='{.subjects[*].name}{"\n"}'
+----
+
+[.console-output]
+[source,bash]
+----
+vendor-root
+----
+
+The tenant creates the ServiceAccount and deploys the image with it:
+
+[.console-input]
+[source,bash,subs="+macros,+attributes"]
+----
+oc apply -f 32-vendor-image-intake/userns/serviceaccount.yaml -n "$NS" --context {lab-context}
 oc apply -f 32-vendor-image-intake/userns/deployment.yaml -n "$NS" --context {lab-context}
 oc rollout status deploy/notes-vendor-userns -n "$NS" --context {lab-context} --timeout=120s
 ----
@@ -454,7 +470,7 @@ oc delete -f 32-vendor-image-intake/pipeline.yaml -f 32-vendor-image-intake/gate
 
 NOTE: Deleted runs can still appear in the web console's run lists, with an archive icon next to their name. OpenShift Pipelines keeps a history of finished runs (Tekton Results), and the console lists it next to the live runs. Opening an archived run in the console may keep loading; the live runs are the ones `tkn pipelinerun list` and `tkn taskrun list` show.
 
-Cluster-admin only: remove the grant from the namespace, and when no namespace uses the SCC any more, the SCC and the role that `oc adm policy` created for it:
+Platform team only, never on a shared cluster: remove the grant from the namespace, and when no namespace uses the SCC any more, the SCC and the role that `oc adm policy` created for it. A namespace admin *can* delete the grant in their own namespace, but cannot create it again, so Level 3 would stop working for them.
 
 [.console-input]
 [source,bash,subs="+macros,+attributes"]

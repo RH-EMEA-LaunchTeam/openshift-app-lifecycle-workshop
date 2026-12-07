@@ -10,8 +10,7 @@ This page prepares your environment: log in to the workshop cluster, export the 
 * `oc` CLI ({ocp-version}) installed, or the OpenShift *Web Terminal* (see the tip below)
 * `git`, `curl`, `jq` and `envsubst` available
 * `tkn` CLI (from Session 2), the Tekton client for OpenShift Pipelines
-* Session 1: cluster-admin access (some steps create platform-side objects such as quotas)
-* From Session 2: a normal user with admin rights on your own namespace is enough. On a shared cluster, the instructor prepares the platform-side objects for everyone.
+* A normal user with admin rights on your own namespace is enough for every session. On a shared cluster, the instructor prepares the platform-side objects (namespace, quota, LimitRange, operators) for everyone. On your own cluster, cluster-admin also works.
 * Session 3, Step 1 (optional): a GitHub account
 
 [TIP]
@@ -259,13 +258,13 @@ ls -d app 1*-*/
 
 *Why:* A namespace is the unit of tenancy on OpenShift: quotas, permissions, network policies and backups are all scoped to it. In later sessions this namespace is created through a pull request instead of by hand.
 
+IMPORTANT: On a shared cluster, the instructor has already created your namespace, so skip the command below and go straight to the verification. Creating a namespace needs cluster-admin, so the command fails with `Forbidden` for a normal user.
+
 [.console-input]
 [source,bash,subs="+macros,+attributes"]
 ----
 oc create namespace "$NS" --context {lab-context}
 ----
-
-NOTE: On a shared cluster where you are not cluster-admin, your namespace may already exist (check with `oc get project "$NS" --context {lab-context}`). If it does not, create it with `oc new-project "$NS" --skip-config-write --context {lab-context}`.
 
 .Verify: The namespace exists and has a UID range assigned
 [%collapsible]
@@ -291,6 +290,8 @@ The numbers vary per namespace. This is the range of random UIDs OpenShift picks
 == Reset
 
 Deleting the namespace removes everything created in Session 1, including builds, images in the internal registry for this namespace, and the database volume.
+
+WARNING: On a shared cluster, do *not* delete your namespace. It also holds objects the instructor prepared for you (the `acs-api` Secret, the quota, the LimitRange and the pre-built legacy image), and you cannot create them again yourself. Use the *Reset* section of each step instead.
 
 [.console-input]
 [source,bash,subs="+macros,+attributes"]

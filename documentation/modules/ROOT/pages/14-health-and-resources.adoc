@@ -57,6 +57,8 @@ oc apply -f 14-health-and-resources/limitrange.yaml -f 14-health-and-resources/r
   -n "$NS" --context {lab-context}
 ----
 
+NOTE: On a shared cluster, the instructor applied both objects when preparing your namespace, and only the platform team may change them. The command then reports `unchanged` for both, and the LimitRange has applied defaults to your pods from the start. A normal user who tries to change or delete them gets `Forbidden`, which is the point: tenants live inside the guardrails, they do not set them.
+
 .Verify: Quota usage is tracked
 [%collapsible]
 ====
@@ -82,6 +84,8 @@ requests.storage        0     20Gi
 ----
 
 The running pod was created before the quota existed, so it uses no requests yet. The numbers update as soon as the pod is replaced in the next sub-step.
+
+On a shared cluster the guardrails existed before your pod, so the LimitRange defaults are already counted: `requests.cpu 50m`, `requests.memory 128Mi` and `limits.memory 1Gi` for the one pod.
 ====
 
 '''
@@ -307,3 +311,5 @@ oc apply -f 13-config-and-secrets/deployment.yaml -n "$NS" --context {lab-contex
 oc delete -f 14-health-and-resources/limitrange.yaml -n "$NS" --context {lab-context} --ignore-not-found
 oc delete -f 14-health-and-resources/resourcequota.yaml -n "$NS" --context {lab-context} --ignore-not-found
 ----
+
+NOTE: On a shared cluster, run only the first two commands. The guardrails belong to the instructor, so the last two return `Forbidden` and the LimitRange and quota stay in place.

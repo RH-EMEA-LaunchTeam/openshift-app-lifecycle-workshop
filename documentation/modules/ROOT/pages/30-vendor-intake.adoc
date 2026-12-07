@@ -57,6 +57,9 @@ Like Session 2, this session runs on a cluster that several participants share. 
 
 | `platform-pipelines` namespace with shared Tasks and Pipelines
 | Used in xref:33-pipeline-service.adoc[Step 3]
+
+| `vendor-root-userns` SCC, granted to the `vendor-root` ServiceAccount in your namespace
+| A cluster-wide exception that only the platform team may grant. Used in xref:32-vendor-image-intake.adoc#level-3[Step 2, Level 3]
 |===
 
 NOTE: The platform setup is the same as for Session 2. To prepare your own cluster, run `20-session-prep/platform-setup.sh` as cluster-admin, *at least one hour before the session*. Its header explains the arguments.

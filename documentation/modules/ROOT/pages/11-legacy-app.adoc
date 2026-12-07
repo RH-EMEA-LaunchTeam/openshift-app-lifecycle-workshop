@@ -304,4 +304,4 @@ oc delete -f 11-legacy-app/deployment.yaml -n "$NS" --context {lab-context} --ig
 oc delete -f 11-legacy-app/build.yaml -n "$NS" --context {lab-context} --ignore-not-found
 ----
 
-TIP: Keep the legacy image around if you plan to do xref:13-config-and-secrets.adoc#find-token[Step 3] and xref:16-admission-checklist.adoc#run-check[Step 6], which inspect it again.
+TIP: Keep the legacy image around if you plan to do xref:13-config-and-secrets.adoc#find-token[Step 3] and xref:16-admission-checklist.adoc#run-check[Step 6], which inspect it again. Session 3 uses it as the "vendor" image. If you delete it, the xref:30-vendor-intake.adoc#catch-up[catch-up script] builds it again.
