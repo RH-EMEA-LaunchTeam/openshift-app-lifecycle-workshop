@@ -465,6 +465,18 @@
   -n "$NS" --context lab</code></pre>
 </div>
 </div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+On a shared cluster, the instructor applied both objects when preparing your namespace, and only the platform team may change them. The command then reports <code>unchanged</code> for both, and the LimitRange has applied defaults to your pods from the start. A normal user who tries to change or delete them gets <code>Forbidden</code>, which is the point: tenants live inside the guardrails, they do not set them.
+</td>
+</tr>
+</table>
+</div>
 <details>
 <summary class="title">Verify: Quota usage is tracked</summary>
 <div class="content">
@@ -489,6 +501,9 @@ requests.storage        0     20Gi</code></pre>
 </div>
 <div class="paragraph">
 <p>The running pod was created before the quota existed, so it uses no requests yet. The numbers update as soon as the pod is replaced in the next sub-step.</p>
+</div>
+<div class="paragraph">
+<p>On a shared cluster the guardrails existed before your pod, so the LimitRange defaults are already counted: <code>requests.cpu 50m</code>, <code>requests.memory 128Mi</code> and <code>limits.memory 1Gi</code> for the one pod.</p>
 </div>
 </div>
 </details>
@@ -795,6 +810,18 @@ oc apply -f 13-config-and-secrets/deployment.yaml -n "$NS" --context lab
 oc delete -f 14-health-and-resources/limitrange.yaml -n "$NS" --context lab --ignore-not-found
 oc delete -f 14-health-and-resources/resourcequota.yaml -n "$NS" --context lab --ignore-not-found</code></pre>
 </div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+On a shared cluster, run only the first two commands. The guardrails belong to the instructor, so the last two return <code>Forbidden</code> and the LimitRange and quota stay in place.
+</td>
+</tr>
+</table>
 </div>
 </div>
 </div>

@@ -825,7 +825,7 @@ oc delete -f 11-legacy-app/build.yaml -n "$NS" --context lab --ignore-not-found<
 <i class="fa icon-tip" title="Tip"></i>
 </td>
 <td class="content">
-Keep the legacy image around if you plan to do <a href="13-config-and-secrets.html#find-token" class="xref page">Step 3</a> and <a href="16-admission-checklist.html#run-check" class="xref page">Step 6</a>, which inspect it again.
+Keep the legacy image around if you plan to do <a href="13-config-and-secrets.html#find-token" class="xref page">Step 3</a> and <a href="16-admission-checklist.html#run-check" class="xref page">Step 6</a>, which inspect it again. Session 3 uses it as the "vendor" image. If you delete it, the <a href="30-vendor-intake.html#catch-up" class="xref page">catch-up script</a> builds it again.
 </td>
 </tr>
 </table>

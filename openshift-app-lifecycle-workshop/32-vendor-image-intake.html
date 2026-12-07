@@ -740,7 +740,7 @@ Clearing <code>API_TOKEN</code> in the new layer removes it from the container&#
 <div class="sect2">
 <h3 id="level-3"><a class="anchor" href="#level-3"></a>5. Level 3: root inside a user namespace</h3>
 <div class="paragraph">
-<p><span class="icon"><i class="fa fa-clock"></i></span> ~2 minutes. Needs cluster-admin for the first command block.</p>
+<p><span class="icon"><i class="fa fa-clock"></i></span> ~2 minutes. The platform part needs cluster-admin; on a shared cluster the instructor has already done it for you.</p>
 </div>
 <div class="paragraph">
 <p><strong>What:</strong> Run the <strong>unchanged</strong> vendor image as UID 0, but inside a pod-level Linux user namespace (<code>hostUsers: false</code>). UID 0 in the container is mapped to an unprivileged, unique UID range on the node.</p>
@@ -749,22 +749,37 @@ Clearing <code>API_TOKEN</code> in the new layer removes it from the container&#
 <p><strong>Why:</strong> Some images really do need UID 0: they check for it, or change file ownership at startup. User namespaces give these images root <strong>inside</strong> the container without giving them root <strong>on the node</strong>, which is the risk that makes <code>anyuid</code> dangerous on a shared platform.</p>
 </div>
 <div class="paragraph">
-<p>The platform team creates the SCC once and grants it to one dedicated ServiceAccount (cluster-admin):</p>
+<p>The platform team creates the SCC once and grants it to one dedicated ServiceAccount name, <code>vendor-root</code>, in the tenant&#8217;s namespace (cluster-admin). Read the SCC; run the two <code>oc</code> commands only on your own cluster:</p>
 </div>
 <div class="listingblock console-input">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cat 32-vendor-image-intake/userns/scc.yaml
+# Platform team only: already done on a shared cluster
 oc apply -f 32-vendor-image-intake/userns/scc.yaml --context lab
-oc apply -f 32-vendor-image-intake/userns/serviceaccount.yaml -n "$NS" --context lab
 oc adm policy add-scc-to-user vendor-root-userns -z vendor-root -n "$NS" --context lab</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>The tenant deploys the image with that ServiceAccount:</p>
+<p>On a shared cluster, check that the grant exists in your namespace:</p>
 </div>
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc apply -f 32-vendor-image-intake/userns/deployment.yaml -n "$NS" --context lab
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc get rolebinding system:openshift:scc:vendor-root-userns -n "$NS" --context lab \
+  -o jsonpath='{.subjects[*].name}{"\n"}'</code></pre>
+</div>
+</div>
+<div class="listingblock console-output">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">vendor-root</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The tenant creates the ServiceAccount and deploys the image with it:</p>
+</div>
+<div class="listingblock console-input">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc apply -f 32-vendor-image-intake/userns/serviceaccount.yaml -n "$NS" --context lab
+oc apply -f 32-vendor-image-intake/userns/deployment.yaml -n "$NS" --context lab
 oc rollout status deploy/notes-vendor-userns -n "$NS" --context lab --timeout=120s</code></pre>
 </div>
 </div>
@@ -997,7 +1012,7 @@ Deleted runs can still appear in the web console&#8217;s run lists, with an arch
 </table>
 </div>
 <div class="paragraph">
-<p>Cluster-admin only: remove the grant from the namespace, and when no namespace uses the SCC any more, the SCC and the role that <code>oc adm policy</code> created for it:</p>
+<p>Platform team only, never on a shared cluster: remove the grant from the namespace, and when no namespace uses the SCC any more, the SCC and the role that <code>oc adm policy</code> created for it. A namespace admin <strong>can</strong> delete the grant in their own namespace, but cannot create it again, so Level 3 would stop working for them.</p>
 </div>
 <div class="listingblock console-input">
 <div class="content">
