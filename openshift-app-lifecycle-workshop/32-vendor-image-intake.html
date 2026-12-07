@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>OpenShift Application Lifecycle Workshop :: OpenShift Application Lifecycle Workshop</title>
-    <link rel="canonical" href="https://rh-emea-launchteam.github.io/openshift-app-lifecycle-workshop/openshift-app-lifecycle-workshop/25-vendor-image-intake.html">
-    <link rel="prev" href="24-pipelines-as-code.html">
-    <link rel="next" href="26-pipeline-service.html">
+    <link rel="canonical" href="https://rh-emea-launchteam.github.io/openshift-app-lifecycle-workshop/openshift-app-lifecycle-workshop/32-vendor-image-intake.html">
+    <link rel="prev" href="31-pipelines-as-code.html">
+    <link rel="next" href="33-pipeline-service.html">
     <meta name="generator" content="Antora 3.0.0">
     <link rel="stylesheet" href="../_/css/site.css">
   </head>
@@ -262,24 +262,33 @@
   </li>
 </ul>
   </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Session 3: Vendor Images and Shared Pipelines</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="30-vendor-intake.html">Overview and Catch-Up</a>
+  </li>
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="24-pipelines-as-code.html">Step 4: Pipelines as Code</a>
+    <a class="nav-link" href="31-pipelines-as-code.html">Step 1: Pipelines as Code</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="24-pipelines-as-code.html#repository">Connect Your Fork</a>
+    <a class="nav-link" href="31-pipelines-as-code.html#repository">Connect Your Fork</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="24-pipelines-as-code.html#pull-request">Pull Request: Build and Scan</a>
+    <a class="nav-link" href="31-pipelines-as-code.html#pull-request">Pull Request: Build and Scan</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="24-pipelines-as-code.html#merge">Merge: Promote</a>
+    <a class="nav-link" href="31-pipelines-as-code.html#merge">Merge: Promote</a>
   </li>
 </ul>
   </li>
   <li class="nav-item is-current-page" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="25-vendor-image-intake.html">Step 5: Vendor Image Intake</a>
+    <a class="nav-link" href="32-vendor-image-intake.html">Step 2: Vendor Image Intake</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="#run-intake">Run the Intake Pipeline</a>
@@ -300,13 +309,13 @@
   </li>
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="26-pipeline-service.html">Step 6: Pipelines as a Service</a>
+    <a class="nav-link" href="33-pipeline-service.html">Step 3: Pipelines as a Service</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="26-pipeline-service.html#catalogue">The Shared Catalogue</a>
+    <a class="nav-link" href="33-pipeline-service.html#catalogue">The Shared Catalogue</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="26-pipeline-service.html#run-central">Run Central Pipelines</a>
+    <a class="nav-link" href="33-pipeline-service.html#run-central">Run Central Pipelines</a>
   </li>
 </ul>
   </li>
@@ -317,25 +326,25 @@
     <span class="nav-text">Upcoming Sessions</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="30-gitops-deploy.html">Session 3: GitOps Deployment</a>
+    <a class="nav-link" href="40-gitops-deploy.html">Session 4: GitOps Deployment</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="40-observe.html">Session 4: Run and Observe</a>
+    <a class="nav-link" href="50-observe.html">Session 5: Run and Observe</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="50-backup-restore.html">Session 5: Backup and Restore</a>
+    <a class="nav-link" href="60-backup-restore.html">Session 6: Backup and Restore</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="60-monthly-patching.html">Session 6: Monthly Patch Cycle</a>
+    <a class="nav-link" href="70-monthly-patching.html">Session 7: Monthly Patch Cycle</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="70-secure-operations.html">Session 7: Secure Operations</a>
+    <a class="nav-link" href="80-secure-operations.html">Session 8: Secure Operations</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="80-fleet-environments.html">Session 8: Fleet and Environments</a>
+    <a class="nav-link" href="90-fleet-environments.html">Session 9: Fleet and Environments</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="90-capstone.html">Session 9: Capstone</a>
+    <a class="nav-link" href="100-capstone.html">Session 10: Capstone</a>
   </li>
 </ul>
   </li>
@@ -354,11 +363,11 @@
 <nav class="breadcrumbs" aria-label="breadcrumbs">
   <ul>
     <li><a href="index.html">OpenShift Application Lifecycle Workshop</a></li>
-    <li>Session 2: Build Pipelines</li>
-    <li><a href="25-vendor-image-intake.html">Step 5: Vendor Image Intake</a></li>
+    <li>Session 3: Vendor Images and Shared Pipelines</li>
+    <li><a href="32-vendor-image-intake.html">Step 2: Vendor Image Intake</a></li>
   </ul>
 </nav>
-  <div class="edit-this-page"><a href="https://github.com/RH-EMEA-LaunchTeam/openshift-app-lifecycle-workshop/edit/main/documentation/modules/ROOT/pages/25-vendor-image-intake.adoc">Edit this Page</a></div>
+  <div class="edit-this-page"><a href="https://github.com/RH-EMEA-LaunchTeam/openshift-app-lifecycle-workshop/edit/main/documentation/modules/ROOT/pages/32-vendor-image-intake.adoc">Edit this Page</a></div>
   </div>
   <div class="content">
 <article class="doc">
@@ -366,7 +375,7 @@
 <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Steps 2 to 4 assume you have the source code. For most workloads on a platform that hosts third-party software, you do not: the vendor delivers a finished image, often built for <code>docker run</code> on a VM, running as root, with configuration and sometimes credentials baked in. You cannot fix the Containerfile, and "ask the vendor" can take a year.</p>
+<p>The pipelines so far assume you have the source code. For most workloads on a platform that hosts third-party software, you do not: the vendor delivers a finished image, often built for <code>docker run</code> on a VM, running as root, with configuration and sometimes credentials baked in. You cannot fix the Containerfile, and "ask the vendor" can take a year.</p>
 </div>
 <div class="paragraph">
 <p>This step builds an <strong>intake</strong> pipeline for such images and then works through four <strong>remediation levels</strong>, from cheapest to most expensive, using the legacy image from Session 1 as the "vendor" image. The key lesson: <strong>most images that "need root" only need a writable directory and an unprivileged port</strong>, and you can provide both without the vendor&#8217;s source.</p>
@@ -379,10 +388,10 @@
 <div class="ulist">
 <ul>
 <li>
-<p><a href="23-scan-gate.html" class="xref page">Step 3</a> completed: <code>acs-image-scan</code>, <code>promote-image</code> and <code>notes-app-build</code> (version 2) exist in your namespace</p>
+<p><a href="23-scan-gate.html" class="xref page">Session 2, Step 3</a> completed: <code>acs-image-scan</code>, <code>promote-image</code> and <code>notes-app-build</code> (version 2) exist in your namespace</p>
 </li>
 <li>
-<p><code>notes-legacy:latest</code> exists in your namespace (built by the <a href="20-build-pipelines.html#catch-up" class="xref page">catch-up script</a>)</p>
+<p><code>notes-legacy:latest</code> exists in your namespace (built by the <a href="30-vendor-intake.html#catch-up" class="xref page">catch-up script</a>)</p>
 </li>
 <li>
 <p><code>$GIT_REPO_URL</code> set</p>
@@ -511,12 +520,12 @@ notes-legacy:latest   image-registry.openshift-image-registry.svc:5000/app-lifec
 </div>
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc apply -f 25-vendor-image-intake/inspect-task.yaml \
-         -f 25-vendor-image-intake/uid-test-task.yaml \
-         -f 25-vendor-image-intake/gate-task.yaml \
-         -f 25-vendor-image-intake/pipeline.yaml \
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc apply -f 32-vendor-image-intake/inspect-task.yaml \
+         -f 32-vendor-image-intake/uid-test-task.yaml \
+         -f 32-vendor-image-intake/gate-task.yaml \
+         -f 32-vendor-image-intake/pipeline.yaml \
   -n "$NS" --context lab
-oc create -f 25-vendor-image-intake/pipelinerun-intake.yaml -n "$NS" --context lab
+oc create -f 32-vendor-image-intake/pipelinerun-intake.yaml -n "$NS" --context lab
 tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
 </div>
@@ -525,7 +534,7 @@ tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/25-intake-rejected.png" alt="Intake PipelineRun in the OpenShift web console: inspect" width="scan and uid-test ran in parallel" height="the gate failed">
+<img src="_images/32-intake-rejected.png" alt="Intake PipelineRun in the OpenShift web console: inspect" width="scan and uid-test ran in parallel" height="the gate failed">
 </div>
 <div class="title">Figure 1. Intake of the image as delivered: rejected by the gate</div>
 </div>
@@ -593,7 +602,7 @@ tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc apply -f 25-vendor-image-intake/deployment-runtime-fix.yaml -n "$NS" --context lab
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc apply -f 32-vendor-image-intake/deployment-runtime-fix.yaml -n "$NS" --context lab
 oc rollout status deploy/notes-vendor -n "$NS" --context lab --timeout=120s</code></pre>
 </div>
 </div>
@@ -637,8 +646,8 @@ oc exec deploy/notes-vendor -n "$NS" --context lab -- \
 </div>
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cat 25-vendor-image-intake/relayer/Containerfile
-envsubst &lt; 25-vendor-image-intake/pipelinerun-relayer.yaml | oc create -f - -n "$NS" --context lab
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cat 32-vendor-image-intake/relayer/Containerfile
+envsubst &lt; 32-vendor-image-intake/pipelinerun-relayer.yaml | oc create -f - -n "$NS" --context lab
 tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
 </div>
@@ -647,7 +656,7 @@ tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ACCEPT_CVES=false envsubst &lt; 25-vendor-image-intake/pipelinerun-intake-relayered.yaml \
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ACCEPT_CVES=false envsubst &lt; 32-vendor-image-intake/pipelinerun-intake-relayered.yaml \
   | oc create -f - -n "$NS" --context lab
 tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
@@ -657,7 +666,7 @@ tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ACCEPT_CVES=true envsubst &lt; 25-vendor-image-intake/pipelinerun-intake-relayered.yaml \
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">ACCEPT_CVES=true envsubst &lt; 32-vendor-image-intake/pipelinerun-intake-relayered.yaml \
   | oc create -f - -n "$NS" --context lab
 tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
@@ -667,13 +676,13 @@ tkn pipelinerun logs --last -f -n "$NS" --context lab</code></pre>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/25-intake-approved.png" alt="Intake PipelineRun in the OpenShift web console: all checks" width="the gate and promote succeeded" height="600">
+<img src="_images/32-intake-approved.png" alt="Intake PipelineRun in the OpenShift web console: all checks" width="the gate and promote succeeded" height="600">
 </div>
 <div class="title">Figure 2. Intake of the re-layered image with a recorded risk acceptance: approved</div>
 </div>
 <div class="imageblock">
 <div class="content">
-<img src="_images/25-gate-log.png" alt="Gate log in the OpenShift web console: image configuration WARN" width="critical CVEs FAIL with risk accepted" height="runs as arbitrary UID PASS">
+<img src="_images/32-gate-log.png" alt="Gate log in the OpenShift web console: image configuration WARN" width="critical CVEs FAIL with risk accepted" height="runs as arbitrary UID PASS">
 </div>
 <div class="title">Figure 3. The gate decision in the web console</div>
 </div>
@@ -744,9 +753,9 @@ Clearing <code>API_TOKEN</code> in the new layer removes it from the container&#
 </div>
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cat 25-vendor-image-intake/userns/scc.yaml
-oc apply -f 25-vendor-image-intake/userns/scc.yaml --context lab
-oc apply -f 25-vendor-image-intake/userns/serviceaccount.yaml -n "$NS" --context lab
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">cat 32-vendor-image-intake/userns/scc.yaml
+oc apply -f 32-vendor-image-intake/userns/scc.yaml --context lab
+oc apply -f 32-vendor-image-intake/userns/serviceaccount.yaml -n "$NS" --context lab
 oc adm policy add-scc-to-user vendor-root-userns -z vendor-root -n "$NS" --context lab</code></pre>
 </div>
 </div>
@@ -755,7 +764,7 @@ oc adm policy add-scc-to-user vendor-root-userns -z vendor-root -n "$NS" --conte
 </div>
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc apply -f 25-vendor-image-intake/userns/deployment.yaml -n "$NS" --context lab
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc apply -f 32-vendor-image-intake/userns/deployment.yaml -n "$NS" --context lab
 oc rollout status deploy/notes-vendor-userns -n "$NS" --context lab --timeout=120s</code></pre>
 </div>
 </div>
@@ -892,7 +901,7 @@ drwxr-xr-x. 1 root root 23 Nov 18 09:41 /data</code></pre>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Every tenant has a copy of the intake Tasks</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="26-pipeline-service.html" class="xref page">Step 6: Pipelines as a Service</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="33-pipeline-service.html" class="xref page">Step 3: Pipelines as a Service</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Approved images are only in this namespace</p></td>
@@ -900,7 +909,7 @@ drwxr-xr-x. 1 root root 23 Nov 18 09:41 /data</code></pre>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A new vendor release has to go through intake again</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Session 6: the monthly patch cycle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Session 7: the monthly patch cycle</p></td>
 </tr>
 </tbody>
 </table>
@@ -965,13 +974,13 @@ drwxr-xr-x. 1 root root 23 Nov 18 09:41 /data</code></pre>
 <div class="sectionbody">
 <div class="listingblock console-input">
 <div class="content">
-<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc delete -f 25-vendor-image-intake/userns/deployment.yaml -f 25-vendor-image-intake/userns/serviceaccount.yaml \
+<pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc delete -f 32-vendor-image-intake/userns/deployment.yaml -f 32-vendor-image-intake/userns/serviceaccount.yaml \
   -n "$NS" --context lab --ignore-not-found
-oc delete -f 25-vendor-image-intake/deployment-runtime-fix.yaml -n "$NS" --context lab --ignore-not-found
+oc delete -f 32-vendor-image-intake/deployment-runtime-fix.yaml -n "$NS" --context lab --ignore-not-found
 oc delete pipelinerun -l tekton.dev/pipeline=vendor-intake -n "$NS" --context lab --ignore-not-found
 oc delete imagestream notes-vendor notes-legacy-relayered -n "$NS" --context lab --ignore-not-found
-oc delete -f 25-vendor-image-intake/pipeline.yaml -f 25-vendor-image-intake/gate-task.yaml \
-  -f 25-vendor-image-intake/uid-test-task.yaml -f 25-vendor-image-intake/inspect-task.yaml \
+oc delete -f 32-vendor-image-intake/pipeline.yaml -f 32-vendor-image-intake/gate-task.yaml \
+  -f 32-vendor-image-intake/uid-test-task.yaml -f 32-vendor-image-intake/inspect-task.yaml \
   -n "$NS" --context lab --ignore-not-found</code></pre>
 </div>
 </div>
@@ -993,15 +1002,15 @@ Deleted runs can still appear in the web console&#8217;s run lists, with an arch
 <div class="listingblock console-input">
 <div class="content">
 <pre class="highlightjs highlight"><code class="language-bash hljs" data-lang="bash">oc adm policy remove-scc-from-user vendor-root-userns -z vendor-root -n "$NS" --context lab
-oc delete -f 25-vendor-image-intake/userns/scc.yaml --context lab --ignore-not-found
+oc delete -f 32-vendor-image-intake/userns/scc.yaml --context lab --ignore-not-found
 oc delete clusterrole system:openshift:scc:vendor-root-userns --context lab --ignore-not-found</code></pre>
 </div>
 </div>
 </div>
 </div>
 <nav class="pagination">
-  <span class="prev"><a href="24-pipelines-as-code.html">Step 4: Pipelines as Code</a></span>
-  <span class="next"><a href="26-pipeline-service.html">Step 6: Pipelines as a Service</a></span>
+  <span class="prev"><a href="31-pipelines-as-code.html">Step 1: Pipelines as Code</a></span>
+  <span class="next"><a href="33-pipeline-service.html">Step 3: Pipelines as a Service</a></span>
 </nav>
 </article>
 <aside class="toc sidebar" data-title="Contents" data-levels="2">

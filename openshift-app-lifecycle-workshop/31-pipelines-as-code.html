@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>OpenShift Application Lifecycle Workshop :: OpenShift Application Lifecycle Workshop</title>
-    <link rel="canonical" href="https://rh-emea-launchteam.github.io/openshift-app-lifecycle-workshop/openshift-app-lifecycle-workshop/24-pipelines-as-code.html">
-    <link rel="prev" href="23-scan-gate.html">
-    <link rel="next" href="25-vendor-image-intake.html">
+    <link rel="canonical" href="https://rh-emea-launchteam.github.io/openshift-app-lifecycle-workshop/openshift-app-lifecycle-workshop/31-pipelines-as-code.html">
+    <link rel="prev" href="30-vendor-intake.html">
+    <link rel="next" href="32-vendor-image-intake.html">
     <meta name="generator" content="Antora 3.0.0">
     <link rel="stylesheet" href="../_/css/site.css">
   </head>
@@ -262,9 +262,18 @@
   </li>
 </ul>
   </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <span class="nav-text">Session 3: Vendor Images and Shared Pipelines</span>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="30-vendor-intake.html">Overview and Catch-Up</a>
+  </li>
   <li class="nav-item is-current-page" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="24-pipelines-as-code.html">Step 4: Pipelines as Code</a>
+    <a class="nav-link" href="31-pipelines-as-code.html">Step 1: Pipelines as Code</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
     <a class="nav-link" href="#repository">Connect Your Fork</a>
@@ -279,34 +288,34 @@
   </li>
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="25-vendor-image-intake.html">Step 5: Vendor Image Intake</a>
+    <a class="nav-link" href="32-vendor-image-intake.html">Step 2: Vendor Image Intake</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="25-vendor-image-intake.html#run-intake">Run the Intake Pipeline</a>
+    <a class="nav-link" href="32-vendor-image-intake.html#run-intake">Run the Intake Pipeline</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="25-vendor-image-intake.html#level-1">Level 1: Fix the Environment</a>
+    <a class="nav-link" href="32-vendor-image-intake.html#level-1">Level 1: Fix the Environment</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="25-vendor-image-intake.html#level-2">Level 2: Re-layer the Image</a>
+    <a class="nav-link" href="32-vendor-image-intake.html#level-2">Level 2: Re-layer the Image</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="25-vendor-image-intake.html#level-3">Level 3: Root in a User Namespace</a>
+    <a class="nav-link" href="32-vendor-image-intake.html#level-3">Level 3: Root in a User Namespace</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="25-vendor-image-intake.html#decide">Decide and Record</a>
+    <a class="nav-link" href="32-vendor-image-intake.html#decide">Decide and Record</a>
   </li>
 </ul>
   </li>
   <li class="nav-item" data-depth="2">
     <button class="nav-item-toggle"></button>
-    <a class="nav-link" href="26-pipeline-service.html">Step 6: Pipelines as a Service</a>
+    <a class="nav-link" href="33-pipeline-service.html">Step 3: Pipelines as a Service</a>
 <ul class="nav-list">
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="26-pipeline-service.html#catalogue">The Shared Catalogue</a>
+    <a class="nav-link" href="33-pipeline-service.html#catalogue">The Shared Catalogue</a>
   </li>
   <li class="nav-item" data-depth="3">
-    <a class="nav-link" href="26-pipeline-service.html#run-central">Run Central Pipelines</a>
+    <a class="nav-link" href="33-pipeline-service.html#run-central">Run Central Pipelines</a>
   </li>
 </ul>
   </li>
@@ -317,25 +326,25 @@
     <span class="nav-text">Upcoming Sessions</span>
 <ul class="nav-list">
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="30-gitops-deploy.html">Session 3: GitOps Deployment</a>
+    <a class="nav-link" href="40-gitops-deploy.html">Session 4: GitOps Deployment</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="40-observe.html">Session 4: Run and Observe</a>
+    <a class="nav-link" href="50-observe.html">Session 5: Run and Observe</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="50-backup-restore.html">Session 5: Backup and Restore</a>
+    <a class="nav-link" href="60-backup-restore.html">Session 6: Backup and Restore</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="60-monthly-patching.html">Session 6: Monthly Patch Cycle</a>
+    <a class="nav-link" href="70-monthly-patching.html">Session 7: Monthly Patch Cycle</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="70-secure-operations.html">Session 7: Secure Operations</a>
+    <a class="nav-link" href="80-secure-operations.html">Session 8: Secure Operations</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="80-fleet-environments.html">Session 8: Fleet and Environments</a>
+    <a class="nav-link" href="90-fleet-environments.html">Session 9: Fleet and Environments</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="90-capstone.html">Session 9: Capstone</a>
+    <a class="nav-link" href="100-capstone.html">Session 10: Capstone</a>
   </li>
 </ul>
   </li>
@@ -354,11 +363,11 @@
 <nav class="breadcrumbs" aria-label="breadcrumbs">
   <ul>
     <li><a href="index.html">OpenShift Application Lifecycle Workshop</a></li>
-    <li>Session 2: Build Pipelines</li>
-    <li><a href="24-pipelines-as-code.html">Step 4: Pipelines as Code</a></li>
+    <li>Session 3: Vendor Images and Shared Pipelines</li>
+    <li><a href="31-pipelines-as-code.html">Step 1: Pipelines as Code</a></li>
   </ul>
 </nav>
-  <div class="edit-this-page"><a href="https://github.com/RH-EMEA-LaunchTeam/openshift-app-lifecycle-workshop/edit/main/documentation/modules/ROOT/pages/24-pipelines-as-code.adoc">Edit this Page</a></div>
+  <div class="edit-this-page"><a href="https://github.com/RH-EMEA-LaunchTeam/openshift-app-lifecycle-workshop/edit/main/documentation/modules/ROOT/pages/31-pipelines-as-code.adoc">Edit this Page</a></div>
   </div>
   <div class="content">
 <article class="doc">
@@ -391,7 +400,7 @@ This step is optional in the hands-on window. It needs a GitHub account and abou
 </ul>
 </div>
 <div class="paragraph">
-<p>This is the same pull-request workflow proposed for tenant onboarding in Session 3: changes are reviewed in Git, and what reaches the cluster is what was approved.</p>
+<p>This is the same pull-request workflow proposed for tenant onboarding in Session 4: changes are reviewed in Git, and what reaches the cluster is what was approved.</p>
 </div>
 </div>
 </div>
@@ -401,7 +410,7 @@ This step is optional in the hands-on window. It needs a GitHub account and abou
 <div class="ulist">
 <ul>
 <li>
-<p><a href="23-scan-gate.html" class="xref page">Step 3</a> completed: <code>notes-app-build</code> (version 2) exists in your namespace</p>
+<p><a href="23-scan-gate.html" class="xref page">Session 2, Step 3</a> completed: <code>notes-app-build</code> (version 2) exists in your namespace</p>
 </li>
 <li>
 <p>A GitHub account, and <code>$GITHUB_FORK_URL</code> and <code>$PAC_WEBHOOK_URL</code> set in <code>myenv.sh</code> (see <a href="00-setup.html#export-variables" class="xref page">setup</a>)</p>
@@ -542,7 +551,7 @@ oc create secret generic github-pac \
   --from-literal=provider.token="$GITHUB_TOKEN" \
   --from-literal=webhook.secret="$WEBHOOK_SECRET" \
   -n "$NS" --context lab
-envsubst &lt; 24-pipelines-as-code/repository.yaml | oc apply -f - -n "$NS" --context lab</code></pre>
+envsubst &lt; 31-pipelines-as-code/repository.yaml | oc apply -f - -n "$NS" --context lab</code></pre>
 </div>
 </div>
 <details>
@@ -715,7 +724,7 @@ git ls-remote "$GITHUB_FORK_URL" refs/heads/main</code></pre>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_what_this_solves_compared_to_step_3"><a class="anchor" href="#_what_this_solves_compared_to_step_3"></a>What This Solves (Compared to Step 3)</h2>
+<h2 id="_what_this_solves_compared_to_session_2_step_3"><a class="anchor" href="#_what_this_solves_compared_to_session_2_step_3"></a>What This Solves (Compared to Session 2, Step 3)</h2>
 <div class="sectionbody">
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -724,7 +733,7 @@ git ls-remote "$GITHUB_FORK_URL" refs/heads/main</code></pre>
 </colgroup>
 <thead>
 <tr>
-<th class="tableblock halign-left valign-top">Step 3</th>
+<th class="tableblock halign-left valign-top">Session 2, Step 3</th>
 <th class="tableblock halign-left valign-top">Now</th>
 </tr>
 </thead>
@@ -766,11 +775,11 @@ git ls-remote "$GITHUB_FORK_URL" refs/heads/main</code></pre>
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Images that are delivered, not built from source</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="25-vendor-image-intake.html" class="xref page">Step 5: Vendor Image Intake</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="32-vendor-image-intake.html" class="xref page">Step 2: Vendor Image Intake</a></p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Deployment manifests are still applied by hand</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Session 3: GitOps deployment with Argo CD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Session 4: GitOps deployment with Argo CD</p></td>
 </tr>
 </tbody>
 </table>
@@ -835,8 +844,8 @@ oc delete secret github-pac -n "$NS" --context lab --ignore-not-found</code></pr
 </div>
 </div>
 <nav class="pagination">
-  <span class="prev"><a href="23-scan-gate.html">Step 3: Scan Gate</a></span>
-  <span class="next"><a href="25-vendor-image-intake.html">Step 5: Vendor Image Intake</a></span>
+  <span class="prev"><a href="30-vendor-intake.html">Overview and Catch-Up</a></span>
+  <span class="next"><a href="32-vendor-image-intake.html">Step 2: Vendor Image Intake</a></span>
 </nav>
 </article>
 <aside class="toc sidebar" data-title="Contents" data-levels="2">
