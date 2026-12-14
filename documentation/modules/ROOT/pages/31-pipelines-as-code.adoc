@@ -50,7 +50,7 @@ Pipelines as Code fills in `{{ repo_url }}` and `{{ revision }}` with the reposi
 
 Both templates run the `notes-app-build` Pipeline that already exists in your namespace. They reference it through the Tekton *cluster resolver* (`resolver: cluster`, with `{{ target_namespace }}` as the namespace). A bare `pipelineRef: name: notes-app-build` does not work: Pipelines as Code only looks for that name in `.tekton/`, not in the cluster.
 
-TIP: If the pull request check fails with `cannot find referenced pipeline notes-app-build`, your fork has the older `.tekton/` files. Click *Sync fork* on GitHub, or copy the `pipelineRef` block from the upstream `.tekton/` files into your branch, and push again.
+TIP: If the pull request check fails with `cannot find referenced pipeline notes-app-build`, your fork has the older `.tekton/` files. Pull requests use the `.tekton/` files of their own branch, so either copy the `pipelineRef` block from the upstream `.tekton/` files into both files on your pull request branch, or click *Sync fork* on GitHub and open a new pull request from a fresh branch.
 
 NOTE: This step uses a webhook and a personal token, so each participant works independently. A platform team usually installs one *GitHub App* for the whole organisation instead (`tkn pac bootstrap`). Then tenants only create the `Repository` object, and no personal tokens are involved.
 
