@@ -477,7 +477,7 @@ This step is optional in the hands-on window. It needs a GitHub account and abou
 <i class="fa icon-tip" title="Tip"></i>
 </td>
 <td class="content">
-If the pull request check fails with <code>cannot find referenced pipeline notes-app-build</code>, your fork has the older <code>.tekton/</code> files. Click <strong>Sync fork</strong> on GitHub, or copy the <code>pipelineRef</code> block from the upstream <code>.tekton/</code> files into your branch, and push again.
+If the pull request check fails with <code>cannot find referenced pipeline notes-app-build</code>, your fork has the older <code>.tekton/</code> files. Pull requests use the <code>.tekton/</code> files of their own branch, so either copy the <code>pipelineRef</code> block from the upstream <code>.tekton/</code> files into both files on your pull request branch, or click <strong>Sync fork</strong> on GitHub and open a new pull request from a fresh branch.
 </td>
 </tr>
 </table>
