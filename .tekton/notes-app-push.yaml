@@ -3,7 +3,9 @@
 #          that touches app/ builds, scans and promotes the image to
 #          notes-app:latest, which rolls out the Deployment.
 #          Runs the notes-app-build Pipeline that already exists in the
-#          namespace linked by the Repository resource.
+#          namespace linked by the Repository resource. The cluster resolver
+#          is required: Pipelines as Code only looks for a bare pipelineRef
+#          name in .tekton/ and fails with "cannot find referenced pipeline".
 apiVersion: tekton.dev/v1
 kind: PipelineRun
 metadata:
@@ -17,7 +19,14 @@ metadata:
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:
-    name: notes-app-build
+    resolver: cluster
+    params:
+      - name: kind
+        value: pipeline
+      - name: name
+        value: notes-app-build
+      - name: namespace
+        value: "{{ target_namespace }}"
   params:
     - name: git-url
       value: "{{ repo_url }}"
