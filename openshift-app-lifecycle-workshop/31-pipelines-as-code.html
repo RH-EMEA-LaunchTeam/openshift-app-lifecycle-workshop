@@ -467,6 +467,21 @@ This step is optional in the hands-on window. It needs a GitHub account and abou
 <div class="paragraph">
 <p>Pipelines as Code fills in <code>{{ repo_url }}</code> and <code>{{ revision }}</code> with the repository and the exact commit of the event.</p>
 </div>
+<div class="paragraph">
+<p>Both templates run the <code>notes-app-build</code> Pipeline that already exists in your namespace. They reference it through the Tekton <strong>cluster resolver</strong> (<code>resolver: cluster</code>, with <code>{{ target_namespace }}</code> as the namespace). A bare <code>pipelineRef: name: notes-app-build</code> does not work: Pipelines as Code only looks for that name in <code>.tekton/</code>, not in the cluster.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+If the pull request check fails with <code>cannot find referenced pipeline notes-app-build</code>, your fork has the older <code>.tekton/</code> files. Click <strong>Sync fork</strong> on GitHub, or copy the <code>pipelineRef</code> block from the upstream <code>.tekton/</code> files into your branch, and push again.
+</td>
+</tr>
+</table>
+</div>
 <div class="admonitionblock note">
 <table>
 <tr>
